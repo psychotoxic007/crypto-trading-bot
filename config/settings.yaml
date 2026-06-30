@@ -1,0 +1,32 @@
+mode: paper
+exchange: binance
+
+symbols:
+  - BTC/USDT
+  - ETH/USDT
+
+timeframe: 15m
+poll_seconds: 30
+
+risk:
+  risk_per_trade: 0.01
+  stop_loss_pct: 0.018
+  take_profit_pct: 0.036
+  fee_pct: 0.001
+  max_open_positions: 2
+
+strategy:
+  name: ml  # rsi | ma_crossover | ml
+  rsi:
+    period: 14
+    oversold: 30
+    overbought: 70
+  ma_crossover:
+    fast: 20
+    slow: 50
+  ml:
+    model_path: models/trained/rf_classifier.pkl
+    meta_path: models/trained/model_meta.json
+
+paper:
+  initial_balance_usdt: 10000
